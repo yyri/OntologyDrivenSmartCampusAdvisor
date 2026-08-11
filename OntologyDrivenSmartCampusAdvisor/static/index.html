@@ -415,7 +415,7 @@ let examplesLoaded = false;
 async function loadExamples() {
   if (examplesLoaded) return;
   try {
-    const resp = await fetch('/api/examples');
+    const resp = await fetch('/api/campus/examples');
     const data = await resp.json();
     const container = document.getElementById('examplesContainer');
     if (container && data.examples) {
@@ -443,7 +443,7 @@ function switchTab(tab) {
 
 async function loadEntities() {
   try {
-    const resp = await fetch('/api/entities');
+    const resp = await fetch('/api/campus/entities');
     entitiesData = await resp.json();
     renderEntitiesView();
   } catch(e) { document.getElementById('entities-view').innerHTML = '加载失败: '+e.message; }
@@ -451,7 +451,7 @@ async function loadEntities() {
 
 async function loadRelations() {
   try {
-    const resp = await fetch('/api/relations');
+    const resp = await fetch('/api/campus/relations');
     relationsData = await resp.json();
     renderRelationsView();
   } catch(e) { document.getElementById('relations-view').innerHTML = '加载失败: '+e.message; }
@@ -459,7 +459,7 @@ async function loadRelations() {
 
 async function loadRules() {
   try {
-    const resp = await fetch('/api/rules');
+    const resp = await fetch('/api/campus/rules');
     rulesData = await resp.json();
     renderRulesView();
   } catch(e) { document.getElementById('rules-view').innerHTML = '加载失败: '+e.message; }
@@ -541,14 +541,14 @@ function renderRulesView() {
       </div>
       <div class="dv-rule-desc">${r.description}</div>
       <div class="dv-rule-pattern">${highlightPattern(r.pattern)}</div>
-      <div class="dv-rule-meaning"><b>中文含义:</b> ${r.meaning}</div>
+      <div class="dv-rule-meaning"><b>中文含义:</b> ${r.meaning || r.description || ''}</div>
     </div>`;
   }
   v.innerHTML = html;
 }
 
 async function loadStats() {
-  const resp = await fetch('/api/stats');
+  const resp = await fetch('/api/campus/stats');
   const data = await resp.json();
   document.getElementById('stat-entities').textContent = `实体 ${data.kg.entities}`;
   document.getElementById('stat-relations').textContent = `关系 ${data.kg.relations} (推理${data.kg.inferred_facts})`;
@@ -563,7 +563,7 @@ async function loadStats() {
 }
 
 async function loadFullGraph() {
-  const resp = await fetch('/api/graph');
+  const resp = await fetch('/api/campus/graph');
   fullGraphData = await resp.json();
   renderFullGraph();
 }
@@ -778,7 +778,7 @@ async function doAsk() {
   btn.disabled = true; btn.textContent = '推理中...';
   document.getElementById('answerSection').innerHTML = '<div class="loading">正在执行推理规则并追踪图游走...</div>';
   try {
-    const resp = await fetch('/api/ask', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question}) });
+    const resp = await fetch('/api/campus/ask', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question}) });
     const data = await resp.json();
     displayResult(data);
   } catch (e) {

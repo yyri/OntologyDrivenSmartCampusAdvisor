@@ -200,7 +200,7 @@ class Handler(BaseHTTPRequestHandler):
         for r in sorted(ctx.engine.rules.values(), key=lambda r: r.priority):
             d = r.to_dict()
             # 兼容两种 rule_meaning 来源
-            meaning = (getattr(r, "description", "") or "")
+            d["meaning"] = getattr(r, "description", "") or ""
             data.append(d)
         self._send_json(data)
 
